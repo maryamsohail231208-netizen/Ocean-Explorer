@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Ocean Starfish</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(180deg, #04293A 0%, #30708A 40%, #0582CA 75%, #00A8E8 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Quicksand', sans-serif;
+  }
+
+  .title {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: clamp(24px, 4vw, 42px);
+    color: #F4FBFF;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  .subtitle {
+    position: absolute;
+    top: 16%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    font-size: 15px;
+    color: rgba(244, 251, 255, 0.75);
+  }
+
+  .rays {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      100deg,
+      rgba(255,255,255,0.05) 0px,
+      rgba(255,255,255,0.05) 2px,
+      transparent 2px,
+      transparent 60px
+    );
+    animation: shimmer 6s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(60px); }
+  }
+
+  .starfish-btn {
+    position: relative;
+    z-index: 2;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 180px;
+    height: 180px;
+    filter: drop-shadow(0 0 15px rgba(255, 165, 60, 0.6));
+    animation: float 4s ease-in-out infinite;
+    transition: transform 0.2s ease;
+  }
+
+  .starfish-btn:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 25px rgba(255, 200, 80, 0.9));
+  }
+
+  .starfish-btn:active {
+    transform: scale(0.95);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(6deg); }
+  }
+
+  .fact-card {
+    position: absolute;
+    z-index: 3;
+    max-width: 340px;
+    padding: 24px 28px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #F4FBFF;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+    opacity: 0;
+    transform: translateY(-20px) scale(0.9);
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .fact-card.show {
+    opacity: 1;
+    transform: translateY(140px) scale(1);
+    pointer-events: auto;
+  }
+
+  .fact-card .emoji { font-size: 32px; display: block; margin-bottom: 8px; }
+  .fact-card .animal-name { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: #FFD37A; }
+  .fact-card .fact-text { font-size: 15px; line-height: 1.5; }
+
+  .click-hint {
+    position: absolute;
+    z-index: 2;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 500;
+    font-size: 18px;
+    color: #F4FBFF;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    left: 50%;
+    top: 50%;
+    transform: translate(70px, -60px) rotate(-8deg);
+    pointer-events: none;
+    animation: wiggle 2s ease-in-out infinite;
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: translate(70px, -60px) rotate(-8deg); }
+    50% { transform: translate(70px, -60px) rotate(-2deg); }
+  }
+</style>
+</head>
+
+<body>
+  <div class="rays"></div>
+
+  <div class="title">🌊 Ocean Explorer</div>
+
+  <div class="subtitle">Tap the starfish for a random sea fact</div>
+
+  <div class="click-hint">
+    Hit me to know<br>a fact about sea creatures!
+  </div>
+
+  <button class="starfish-btn" id="starfishBtn" aria-label="Click the starfish">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="starGradient" cx="50%" cy="40%" r="70%">
+          <stop offset="0%" stop-color="#FFD37A"/>
+          <stop offset="55%" stop-color="#FF9E42"/>
+          <stop offset="100%" stop-color="#E85D2E"/>
+        </radialGradient>
+      </defs>
+      <path fill="url(#starGradient)" stroke="#B84A1F" stroke-width="3" stroke-linejoin="round"
+        d="M100 10
+           C108 45, 120 55, 155 60
+           C130 80, 125 95, 145 130
+           C112 115, 100 118, 78 148
+           C70 112, 58 100, 25 92
+           C55 78, 62 62, 55 28
+           C78 48, 92 45, 100 10 Z"/>
+      <!-- texture dots -->
+      <circle cx="100" cy="60" r="4" fill="#B84A1F" opacity="0.5"/>
+      <circle cx="85" cy="90" r="3" fill="#B84A1F" opacity="0.5"/>
+      <circle cx="115" cy="95" r="3" fill="#B84A1F" opacity="0.5"/>
+      <circle cx="95" cy="115" r="3" fill="#B84A1F" opacity="0.4"/>
+      <circle cx="70" cy="70" r="2.5" fill="#B84A1F" opacity="0.4"/>
+      <circle cx="130" cy="75" r="2.5" fill="#B84A1F" opacity="0.4"/>
+    </svg>
+  </button>
+
+  <div class="fact-card" id="factCard">
+    <span class="emoji" id="factEmoji">🐙</span>
+    <div class="animal-name" id="factAnimal"></div>
+    <div class="fact-text" id="factText"></div>
+  </div>
+
+  <script>
+    const facts = [
+      { emoji: "🐙", name: "Octopus", fact: "Octopuses have three hearts and blue blood." },
+      { emoji: "🦈", name: "Great White Shark", fact: "Sharks existed before trees — over 400 million years." },
+      { emoji: "🐬", name: "Dolphin", fact: "Dolphins call each other by unique signature whistles." },
+      { emoji: "🦀", name: "Coconut Crab", fact: "It's the largest land crab and can crack coconuts open." },
+      { emoji: "🐢", name: "Sea Turtle", fact: "Sea turtles can hold their breath for hours while resting." },
+      { emoji: "🦑", name: "Colossal Squid", fact: "Its eyes are the largest in the animal kingdom, like dinner plates." },
+      { emoji: "🐡", name: "Pufferfish", fact: "A pufferfish's toxin is 1,200 times more deadly than cyanide." },
+      { emoji: "⭐", name: "Starfish", fact: "Starfish have no brain, yet can regrow a lost arm entirely." },
+      { emoji: "🦐", name: "Mantis Shrimp", fact: "Its punch accelerates faster than a bullet leaving a gun." },
+      { emoji: "🐋", name: "Blue Whale", fact: "Its heart alone can weigh as much as a small car." }
+    ];
+
+    const btn = document.getElementById('starfishBtn');
+    const card = document.getElementById('factCard');
+    const emojiEl = document.getElementById('factEmoji');
+    const nameEl = document.getElementById('factAnimal');
+    const textEl = document.getElementById('factText');
+
+    let lastIndex = -1;
+
+    btn.addEventListener('click', () => {
+      let i = Math.floor(Math.random() * facts.length);
+      while (i === lastIndex && facts.length > 1) {
+        i = Math.floor(Math.random() * facts.length);
+      }
+      lastIndex = i;
+
+      emojiEl.textContent = facts[i].emoji;
+      nameEl.textContent = facts[i].name;
+      textEl.textContent = facts[i].fact;
+
+      card.classList.remove('show');
+      void card.offsetWidth;
+      card.classList.add('show');
+    });
+  </script>
+</body>
+</html>
